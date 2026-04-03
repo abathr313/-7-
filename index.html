@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اشتغل معنا — دور زبائن واربح</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;700;900&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #060810;
+      --surface: #0c0f1a;
+      --card: #111525;
+      --card2: #141828;
+      --accent: #5b8fff;
+      --green: #27e87a;
+      --orange: #ff9f43;
+      --red: #ff6b6b;
+      --gold: #ffd32a;
+      --text: #eef1ff;
+      --muted: #7480a0;
+      --border: #ffffff0c;
+      --wa: #25D366;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 55% 40% at 90% 5%, #5b8fff12 0%, transparent 60%),
+        radial-gradient(ellipse 45% 35% at 5% 90%, #27e87a0d 0%, transparent 60%),
+        radial-gradient(ellipse 35% 30% at 50% 50%, #ff9f430a 0%, transparent 60%);
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #060810ee;
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      margin-left: auto;
+      margin-right: 30px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+    }
+
+    .logo {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .nav-wa {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--wa);
+      color: #fff;
+      padding: 9px 20px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 0 18px #25d36630;
+      transition: transform .2s;
+    }
+
+    .nav-wa:hover {
+      transform: scale(1.05);
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 120px 5% 70px;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #27e87a30;
+      background: #27e87a10;
+      color: var(--green);
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 28px;
+      animation: fadeDown .7s ease both;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: blink 1.5s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: .3
+      }
+    }
+
+    .hero h1 {
+      font-family: 'Tajawal', sans-serif;
+      font-size: clamp(2.2rem, 6.5vw, 5rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      animation: fadeDown .8s .1s ease both;
+    }
+
+    .c-blue {
+      color: var(--accent);
+    }
+
+    .c-green {
+      color: var(--green);
+    }
+
+    .c-orange {
+      color: var(--orange);
+    }
+
+    .c-gold {
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: clamp(.97rem, 2.3vw, 1.15rem);
+      color: var(--muted);
+      max-width: 580px;
+      line-height: 1.9;
+      margin-bottom: 40px;
+      animation: fadeDown .9s .2s ease both;
+    }
+
+    /* OFFER BOX */
+    .offer-box {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 40px;
+      animation: fadeDown 1s .3s ease both;
+    }
+
+    .offer-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      text-align: center;
+      min-width: 150px;
+      transition: transform .2s, border-color .3s;
+    }
+
+    .offer-item:hover {
+      transform: translateY(-4px);
+      border-color: #5b8fff30;
+    }
+
+    .offer-num {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), var(--green));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .offer-label {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 4px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeDown 1s .4s ease both;
+    }
+
+    .btn-main {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--wa);
+      color: #fff;
+      padding: 15px 32px;
+      border-radius: 50px;
+      font-size: .97rem;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 0 26px #25d36640;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .btn-main:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 36px #25d36660;
+    }
+
+    .btn-ghost {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 15px 32px;
+      border-radius: 50px;
+      font-size: .97rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background .2s, border-color .2s;
+    }
+
+    .btn-ghost:hover {
+      background: var(--card);
+      border-color: var(--accent);
+    }
+
+    /* SECTIONS */
+    .sec {
+      position: relative;
+      z-index: 1;
+      padding: 80px 5%;
+    }
+
+    .sec-alt {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-tag {
+      color: var(--accent);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+
+    .sec-title {
+      font-family: 'Tajawal', sans-serif;
+      font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .sec-sub {
+      color: var(--muted);
+      font-size: .95rem;
+      line-height: 1.8;
+      max-width: 560px;
+    }
+
+    .sec-head {
+      margin-bottom: 48px;
+    }
+
+    /* ═══ METHOD CARDS ═══ */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+    }
+
+    .method-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .method-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px #00000055;
+    }
+
+    .method-header {
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .method-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      flex-shrink: 0;
+    }
+
+    .icon-maps {
+      background: #ea435512;
+      border: 1px solid #ea435530;
+    }
+
+    .icon-social {
+      background: #4267b210;
+      border: 1px solid #4267b230;
+    }
+
+    .icon-direct {
+      background: #27e87a10;
+      border: 1px solid #27e87a30;
+    }
+
+    .method-header-text h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .method-header-text p {
+      color: var(--muted);
+      font-size: .83rem;
+    }
+
+    .method-body {
+      padding: 24px 26px;
+    }
+
+    /* STEPS INSIDE CARD */
+    .steps-list {
+      list-style: none;
+    }
+
+    .steps-list li {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .steps-list li:last-child {
+      border-bottom: none;
+    }
+
+    .step-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .85rem;
+      font-weight: 800;
+      color: #000;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .sc-blue {
+      background: var(--accent);
+    }
+
+    .sc-green {
+      background: var(--green);
+    }
+
+    .sc-orange {
+      background: var(--orange);
+    }
+
+    .step-text h4 {
+      font-size: .93rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .step-text p {
+      color: var(--muted);
+      font-size: .85rem;
+      line-height: 1.7;
+    }
+
+    .step-text code {
+      background: #ffffff10;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-family: monospace;
+      font-size: .82rem;
+      color: var(--gold);
+    }
+
+    /* ═══ SCRIPT BOX ═══ */
+    .script-section {
+      max-width: 750px;
+    }
+
+    .script-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 9px 20px;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 16px #5b8fff40;
+    }
+
+    .script-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .script-box.show {
+      display: block;
+    }
+
+    .script-header {
+      padding: 14px 22px;
+      background: linear-gradient(90deg, #5b8fff15, #27e87a10);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .script-header span {
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .script-tag {
+      background: var(--green);
+      color: #000;
+      padding: 3px 12px;
+      border-radius: 50px;
+      font-size: .73rem;
+      font-weight: 800;
+    }
+
+    .script-content {
+      padding: 24px 26px;
+    }
+
+    .script-content p {
+      font-size: .97rem;
+      line-height: 2.1;
+      color: var(--text);
+      border-right: 3px solid var(--accent);
+      padding-right: 16px;
+    }
+
+    .script-content .highlight {
+      color: var(--gold);
+    }
+
+    .script-content .name {
+      color: var(--green);
+    }
+
+    .script-content .action {
+      color: var(--orange);
+    }
+
+    .copy-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 16px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: .82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      transition: all .2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--card2);
+      color: var(--text);
+    }
+
+    /* ═══ PROFIT TABLE ═══ */
+    .profit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      max-width: 1000px;
+    }
+
+    .profit-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+      text-align: center;
+      transition: transform .3s, border-color .3s;
+    }
+
+    .profit-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .profit-card.hot {
+      border-color: #ffd32a30;
+      box-shadow: 0 0 30px #ffd32a10;
+    }
+
+    .profit-label {
+      color: var(--muted);
+      font-size: .85rem;
+      margin-bottom: 8px;
+    }
+
+    .profit-project {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .profit-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: .9rem;
+    }
+
+    .profit-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .profit-row span:last-child {
+      font-weight: 700;
+    }
+
+    .profit-total {
+      margin-top: 12px;
+      padding: 12px;
+      background: #27e87a10;
+      border: 1px solid #27e87a25;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--green);
+    }
+
+    .profit-total small {
+      font-size: .75rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* ═══ RULES ═══ */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      max-width: 900px;
+    }
+
+    .rule-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 20px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      transition: border-color .3s;
+    }
+
+    .rule-card:hover {
+      border-color: #5b8fff30;
+    }
+
+    .rule-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .rule-card h4 {
+      font-size: .93rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .rule-card p {
+      color: var(--muted);
+      font-size: .83rem;
+      line-height: 1.7;
+    }
+
+    /* ═══ CTA ═══ */
+    .cta-wrap {
+      position: relative;
+      z-index: 1;
+      padding: 50px 5%;
+    }
+
+    .cta-box {
+      max-width: 780px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #5b8fff0f, #27e87a0a);
+      border: 1px solid #5b8fff20;
+      border-radius: 26px;
+      padding: 56px 36px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, #5b8fff0f 0%, transparent 65%);
+    }
+
+    .cta-box h2 {
+      font-family: 'Tajawal', sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      font-weight: 900;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .cta-box p {
+      color: var(--muted);
+      font-size: .95rem;
+      margin-bottom: 32px;
+      position: relative;
+      line-height: 1.9;
+    }
+
+    /* FLOAT */
+    .wa-float {
+      position: fixed;
+      bottom: 26px;
+      left: 26px;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: var(--wa);
+      color: #fff;
+      padding: 13px 22px 13px 17px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .9rem;
+      box-shadow: 0 6px 26px #25d36650;
+      animation: fadeUp 1s 1.5s ease both;
+      transition: transform .2s;
+    }
+
+    .wa-float:hover {
+      transform: scale(1.05);
+    }
+
+    .wa-float svg {
+      width: 23px;
+      height: 23px;
+      flex-shrink: 0;
+    }
+
+    .wa-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid var(--bg);
+      animation: ping 1.8s infinite;
+    }
+
+    @keyframes ping {
+      0% {
+        transform: scale(1);
+        opacity: 1
+      }
+
+      70%,
+      100% {
+        transform: scale(1.9);
+        opacity: 0
+      }
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 34px 5%;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .83rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* ═══ PORTFOLIO ═══ */
+    .port-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+    }
+
+    .port-card {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform .3s, border-color .3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .port-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+
+    .port-img-wrap {
+      width: 100%;
+      height: 200px;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .port-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.8;
+      transition: opacity .3s;
+    }
+
+    .port-card:hover img {
+      opacity: 1;
+    }
+
+    .port-body {
+      padding: 18px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .port-body h3 {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .port-body p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    .port-btns {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .btn-sm {
+      flex: 1;
+      padding: 8px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all .2s;
+      cursor: pointer;
+    }
+
+    .btn-dl {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-dl:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-visit {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-visit:hover {
+      background: #4a7ee6;
+    }
+
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-16px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    @media(max-width:600px) {
+      .wa-float span {
+        display: none;
+      }
+
+      .wa-float {
+        padding: 14px;
+        border-radius: 50%;
+      }
+
+      .offer-item {
+        min-width: 120px;
+      }
+    }
+
+    /* ═══ PAYOUTS ═══ */
+    .payouts-grid {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .payout-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 25px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform .2s;
+    }
+
+    .payout-card:hover { transform: translateY(-3px); }
+    .payout-card img { width: 32px; height: 32px; border-radius: 8px; }
+    .payout-card span { font-weight: 700; font-size: 0.9rem; }
+
+    /* ═══ FAQ ═══ */
+    .faq-grid {
+      max-width: 800px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      cursor: pointer;
+      transition: border-color .3s;
+    }
+
+    .faq-item:hover { border-color: var(--accent); }
+    .faq-q { font-weight: 800; font-size: 0.95rem; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+    .faq-q::before { content: '❓'; font-size: 1.1rem; }
+    .faq-a { color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">💼 اشتغل معنا</div>
+    <div class="nav-links">
+      <a href="#methods">طرق البحث</a>
+      <a href="#portfolio">معرض الأعمال</a>
+      <a href="#scripts">سكربتات</a>
+      <a href="#profit">الأسعار</a>
+      <a href="#payouts">الأرباح</a>
+      <a href="#faq">الأسئلة</a>
+    </div>
+    <a href="https://wa.me/9647801943954" target="_blank" class="nav-wa">
+      <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+        <path
+          d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.855L.057 23.215a.75.75 0 00.923.924l5.371-1.479A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.956 9.956 0 01-5.088-1.394l-.364-.217-3.793 1.044 1.044-3.78-.227-.375A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
+      </svg>
+      تواصل الآن
+    </a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-chip">
+      <div class="dot"></div> فرصة شغل حقيقية للمبرمجين
+    </div>
+    <h1>
+      <span class="c-blue">دور زبائن</span><br>
+      <span class="c-green">ونحن نسوي الشغل</span><br>
+      <span class="c-gold">والربح يجي لك</span>
+    </h1>
+    <p class="hero-sub">
+      ما تحتاج تبرمج ولا تصمم — مهمتك الوحيدة إنك تلاكي أشخاص يحتاجون موقع أو تطبيق وتحولهم إلينا. نحن ننجز الشغل وأنت
+      تاخذ كمسيونك.
+    </p>
+
+    <div class="offer-box">
+      <div class="offer-item">
+        <div class="offer-num">$50</div>
+        <div class="offer-label">كمسيون أقل مشروع</div>
+      </div>
+      <div class="offer-item">
+        <div class="offer-num">$200</div>
+        <div class="offer-label">كمسيون متوسط</div>
+      </div>
+      <div class="offer-item">
+        <div class="offer-num">∞</div>
+        <div class="offer-label">ما في سقف للربح</div>
+      </div>
+    </div>
+
+    <div class="hero-btns">
+      <a href="https://wa.me/9647801943954" target="_blank" class="btn-main">
+        <svg width="19" height="19" fill="currentColor" viewBox="0 0 24 24">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+          <path
+            d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.855L.057 23.215a.75.75 0 00.923.924l5.371-1.479A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.956 9.956 0 01-5.088-1.394l-.364-.217-3.793 1.044 1.044-3.78-.227-.375A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
+        </svg>
+        ابدأ هسة — راسلنا
+      </a>
+      <a href="#methods" class="btn-ghost">كيف تدور زبائن؟ ↓</a>
+    </div>
+  </section>
+
+  <!-- METHODS -->
+  <section class="sec" id="methods">
+    <div class="sec-head">
+      <div class="sec-tag">طرق إيجاد الزبائن</div>
+      <h2 class="sec-title">ثلاث طرق مضمونة تجيبلك زبائن</h2>
+      <p class="sec-sub">كل طريقة مشروحة خطوة بخطوة — اتبعها وابدأ تجيب زبائن من اليوم</p>
+    </div>
+
+    <div class="method-grid">
+
+      <!-- GOOGLE MAPS -->
+      <div class="method-card">
+        <div class="method-header">
+          <div class="method-icon-wrap icon-maps">📍</div>
+          <div class="method-header-text">
+            <h3>Google Maps</h3>
+            <p>أسهل طريقة — الذهب موجود هناك</p>
+          </div>
+        </div>
+        <div class="method-body">
+          <ul class="steps-list">
+            <li>
+              <div class="step-circle sc-blue">١</div>
+              <div class="step-text">
+                <h4>افتح Google Maps</h4>
+                <p>ادخل على الخريطة واكتب في البحث اسم مكان قريب منك مثل: <code>عيادة</code> أو <code>مطعم</code> أو
+                  <code>صيدلية</code> أو <code>كراج</code></p>
+              </div>
+            </li>
+            <li>
+              <div class="step-circle sc-blue">٢</div>
+              <div class="step-text">
+                <h4>شوف من ما عنده موقع أو تطبيق</h4>
+                <p>اضغط على أي مكان — إذا ما فيه رابط موقع بالملف الشخصي = <strong style="color:var(--green)">هذا زبونك
+                    المحتمل ✅</strong></p>
+              </div>
+            </li>
+            <li>
+              <div class="step-circle sc-blue">٣</div>
+              <div class="step-text">
+                <h4>جيب رقم التلفون</h4>
+                <p>الرقم موجود بالملف على Maps — اتصل أو واتساب مباشرة</p>
+              </div>
+            </li>
+            <li>
+              <div class="step-circle sc-blue">٤</div>
+              <div class="step-text">
+                <h4>اقترح عليهم الفكرة</h4>
+                <p>قلهم: "نقدر نسوي لك موقع أو تطبيق يجلبلك زبائن أكثر" — وحولهم لنا</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SOCIAL MEDIA -->
+      <div class="method-card">
+        <div class="method-header">
+          <div class="method-icon-wrap icon-social">📲</div>
+          <div class="method-header-text">
+            <h3>مواقع التواصل</h3>
+            <p>فيسبوك، انستقرام، تيك توك</p>
+          </div>
+        </div>
+        <div class="method-body">
+          <ul class="steps-list">
+            <li>
+              <div class="step-circle sc-orange">١</div>
+              <div class="step-text">
+                <h4>دور على صفحات المحلات</h4>
+                <p>ابحث بفيسبوك عن: <code>مطعم بغداد</code> أو <code>عيادة البصرة</code> — شوف الصفحات اللي ما عندها
+                  موقع</p>
+              </div>
+            </li>
+            <li>
+              <div class="step-circle sc-orange">٢</div>
+              <div class="step-text">
+                <h4>شوف منشوراتهم</h4>
+                <p>إذا يبيعون أو يعلنون بفيسبوك بس — ما عندهم موقع = فرصة ذهبية</p>
+              </div>
+            </li>
+            <li>
+              <div class="step-circle sc-orange">٣</div>
+              <div class="step-text">
+                <h4>راسلهم بالرسائل الخاصة</h4>
+                <p>أرسل رسالة مهذبة واقترح عليهم موقع أو تطبيق لزيادة مبيعاتهم</p>
+              </div>
+            </li>
+            <li>
+              <div class="step-circle sc-orange">٤</div>
+              <div class="step-text">
+                <h4>انشر محتوى أنت بنفسك</h4>
+                <p>اعمل منشور: "نسوي مواقع وتطبيقات — تواصل معنا" وشاركه بالمجموعات العراقية</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- DIRECT -->
+      <div class="method-card">
+        <div class="method-header">
+          <div class="method-icon-wrap icon-direct">🚶</div>
+          <div class="method-header-text">
+            <h3>الزيارة المباشرة</h3>
+            <p>الأقوى نتيجة — وجهاً لوجه</p>
+          </div>
+        </div>
+        <div class="method-body">
+          <ul class="steps-list">
+            <li>
+              <div class="step-circle sc-green">١</div>
+              <div class="step-text">
+                <h4>اختار منطقة تجارية</h4>
+                <p>سوق، شارع تجاري، مجمع — أي مكان فيه محلات ومطاعم وعيادات</p>
+              </div>
+            </li>
+            <li>
+              <div class="step-circle sc-green">٢</div>
+              <div class="step-text">
+                <h4>اسأل صاحب المحل</h4>
+                <p>"عندك موقع إلكتروني؟" — إذا قال لا، هذا هو زبونك</p>
+              </div>
+            </li>
+            <li>
+              <div class="step-circle sc-green">٣</div>
+              <div class="step-text">
+                <h4>اشرحلهم الفائدة</h4>
+                <p>الموقع يخلي زبائن يلاكونهم بالنت ويطلبون منهم بدون ما يجون بالجسد</p>
+              </div>
+            </li>
+            <li>
+              <div class="step-circle sc-green">٤</div>
+              <div class="step-text">
+                <h4>خذ رقمه وحوله لنا</h4>
+                <p>ما تحتاج تعرف تقنية — نحن نكمل معه وأنت تاخذ كمسيونك</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="sec sec-alt" id="portfolio">
+    <div class="sec-head">
+      <div class="sec-tag">نماذج من أعمالنا</div>
+      <h2 class="sec-title">اعرض هذي النماذج للزبائن</h2>
+      <p class="sec-sub">هذي مشاريع حقيقية نفذناها — تقدر تحمل الصور وترسلها للزبون حتى يثق بجودة الشغل</p>
+    </div>
+
+    <div class="port-grid">
+      <!-- WORK 1 -->
+      <div class="port-card">
+        <div class="port-img-wrap">
+          <img src="مجلد جديد/5368522761829028558.jpg" alt="تطبيق طعام">
+        </div>
+        <div class="port-body">
+          <h3>تطبيق توصيل طعام (أباذر ماجد)</h3>
+          <p>تصميم واجهات حديثة لطلب الطعام مع سلة تسوق وعروض WOW اليومية.</p>
+          <div class="port-btns">
+            <a href="مجلد جديد/5368522761829028558.jpg" download class="btn-sm btn-dl">📥 تحميل النموذج</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORK 2 -->
+      <div class="port-card">
+        <div class="port-img-wrap">
+          <img src="مجلد جديد/5368522761829028557.jpg" alt="تطبيق دردشة">
+        </div>
+        <div class="port-body">
+          <h3>تطبيق غرف الدردشة (Super Chat)</h3>
+          <p>نظام غرف بث مباشر ودردشة تفاعلية مع واجهات Dark Mode راقية.</p>
+          <div class="port-btns">
+            <a href="مجلد جديد/5368522761829028557.jpg" download class="btn-sm btn-dl">📥 تحميل النموذج</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORK 3 -->
+      <div class="port-card">
+        <div class="port-img-wrap">
+          <img src="مجلد جديد/5368522761829028556.jpg" alt="تطبيق ألعاب">
+        </div>
+        <div class="port-body">
+          <h3>تطبيقات ألعاب (Hoki Clone)</h3>
+          <p>واجهات دخول وأنظمة جوائز للمستخدمين بتصميم ميتاليك فخم (StarLux).</p>
+          <div class="port-btns">
+            <a href="مجلد جديد/5368522761829028556.jpg" download class="btn-sm btn-dl">📥 تحميل النموذج</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORK 4 -->
+      <div class="port-card">
+        <div class="port-img-wrap">
+          <img src="مجلد جديد/5368522761829028559.jpg" alt="تطبيق عقارات">
+        </div>
+        <div class="port-body">
+          <h3>تطبيق عقارات ومجمعات</h3>
+          <p>نظام حجز وعرض عقارات في البصرة مع خرائط وتصنيفات مفصلة.</p>
+          <div class="port-btns">
+            <a href="مجلد جديد/5368522761829028559.jpg" download class="btn-sm btn-dl">📥 تحميل النموذج</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORK 5 -->
+      <div class="port-card">
+        <div class="port-img-wrap">
+          <img src="مجلد جديد/5368522761829028560.jpg" alt="نظام تسجيل دخول">
+        </div>
+        <div class="port-body">
+          <h3>نظام تسجيل دخول وإدارة (OTP)</h3>
+          <p>واجهة دخول آمنة باستخدام رقم الهاتف مع التحقق التلقائي وتصميم عصري.</p>
+          <div class="port-btns">
+            <a href="مجلد جديد/5368522761829028560.jpg" download class="btn-sm btn-dl">📥 تحميل النموذج</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT LINKS -->
+      <div class="port-card" style="border-color: var(--accent);">
+        <div class="port-img-wrap" style="background: linear-gradient(135deg, var(--accent), var(--green));">
+          <div style="font-size: 3rem; color: #fff;">🔗</div>
+        </div>
+        <div class="port-body">
+          <h3>روابط مشاريعنا المباشرة</h3>
+          <p>معرض الأعمال الشخصي ومنصة Logba لإدارة الموارد.</p>
+          <div class="port-btns" style="flex-direction: column;">
+            <a href="https://abathr313.github.io/abathr/" target="_blank" class="btn-sm btn-visit">🌐 زيارة المعرض الشخصي</a>
+            <a href="https://logba.web.app/" target="_blank" class="btn-sm btn-visit">🚚 زيارة منصة Logba</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      style="margin-top: 30px; padding: 20px; background: #27e87a0f; border: 1px solid #27e87a30; border-radius: 15px; text-align: center;">
+      <p style="color: var(--green); font-weight: 700;">✅ هذه الأعمال ملك لنا بالكامل وتؤكد خبرتنا — استخدمها بكل ثقة
+        لجذب الزبائن.</p>
+    </div>
+  </section>
+
+  <!-- SCRIPTS -->
+  <section class="sec sec-alt" id="scripts">
+    <div class="sec-head">
+      <div class="sec-tag">سكربت الكلام</div>
+      <h2 class="sec-title">شنو تقول للزبون بالضبط؟</h2>
+      <p class="sec-sub">نصوص جاهزة — انسخها واستخدمها مباشرة</p>
+    </div>
+
+    <div class="script-section">
+      <div class="script-tabs">
+        <button class="tab-btn active" onclick="showScript('s1',this)">📞 اتصال / واتساب</button>
+        <button class="tab-btn" onclick="showScript('s2',this)">💬 رسالة فيسبوك</button>
+        <button class="tab-btn" onclick="showScript('s3',this)">🚶 وجهاً لوجه</button>
+      </div>
+
+      <div class="script-box show" id="s1">
+        <div class="script-header">
+          <span>📞 نص اتصال أو واتساب</span>
+          <div class="script-tag">انسخه</div>
+        </div>
+        <div class="script-content">
+          <p>
+            السلام عليكم، <span class="name">أبو محمد</span>...<br><br>
+            أنا شايف إنك ما عندك <span class="highlight">موقع إلكتروني</span> لـ <span class="name">[اسم
+              المحل/العيادة]</span>...<br><br>
+            عندنا عرض خاص — نسوي لك موقع احترافي <span class="action">يجيبلك زبائن من جوجل</span>، الناس تلاكيك بسهولة
+            وتتصل بيك أو تطلب منك أونلاين...<br><br>
+            السعر مناسب جداً وتشوف الشغل قبل ما تدفع — <span class="highlight">مهتم نكمل الكلام؟</span>
+          </p>
+          <button class="copy-btn" onclick="copyText('s1-text')">📋 انسخ النص</button>
+        </div>
+      </div>
+
+      <div class="script-box" id="s2">
+        <div class="script-header">
+          <span>💬 رسالة فيسبوك / انستقرام</span>
+          <div class="script-tag">انسخه</div>
+        </div>
+        <div class="script-content">
+          <p>
+            السلام عليكم 👋<br><br>
+            شفت صفحتكم وشغلكم يبين احترافي — بس لاحظت إنكم ما عندكم <span class="highlight">موقع
+              إلكتروني</span>...<br><br>
+            الموقع يساعدكم توصلون لزبائن أكثر عن طريق جوجل، وتقدرون تعرضون منتجاتكم وتستقبلون طلبات أونلاين 24
+            ساعة...<br><br>
+            عندنا عروض مناسبة جداً للمشاريع العراقية — <span class="action">مهتمين أتكلمون مع المختص مباشرة؟</span> 🙏
+          </p>
+          <button class="copy-btn" onclick="copyText('s2-text')">📋 انسخ النص</button>
+        </div>
+      </div>
+
+      <div class="script-box" id="s3">
+        <div class="script-header">
+          <span>🚶 كلام وجهاً لوجه</span>
+          <div class="script-tag">احفظه</div>
+        </div>
+        <div class="script-content">
+          <p>
+            السلام عليكم — معذرة على الإزعاج...<br><br>
+            أنا أشتغل بمجال المواقع والتطبيقات، ومررت على محلكم ولفت انتباهي إنه ما عنده <span class="highlight">موقع
+              على الإنترنت</span>...<br><br>
+            اليوم الناس أول شي يدورون بجوجل — إذا ما لاكوك هناك، <span class="action">خسرتوا زبائن كثار ما تعرفون
+              عنهم</span>...<br><br>
+            ما يأخذ وقتكم — بس خذوا رقمي وتتصلون وقت تناسبكم 😊
+          </p>
+          <button class="copy-btn" onclick="copyText('s3-text')">📋 انسخ النص</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFIT -->
+  <section class="sec" id="profit">
+    <div class="sec-head">
+      <div class="sec-tag">الأسعار والربح</div>
+      <h2 class="sec-title">شنو تاخذ منا — وشنو تبيع للزبون؟</h2>
+      <p class="sec-sub">هذا الحد الأدنى اللي تدفعه لنا — أما سعرك للزبون أنت اللي تحدده، كل ما زدت كل ما ربحت أكثر</p>
+    </div>
+
+    <!-- MIN PRICE CARDS -->
+    <div class="profit-grid">
+      <div class="profit-card">
+        <div class="profit-label">موقع إلكتروني</div>
+        <div class="profit-project">🌐 موقع عادي / شركة / عيادة</div>
+        <div class="profit-row"><span>أقل سعر تدفعه لنا</span><span style="color:var(--accent)">250,000 د.ع</span></div>
+        <div class="profit-row"><span>سعرك للزبون</span><span style="color:var(--green)">أنت تحدده ✅</span></div>
+        <div class="profit-total" style="background:#5b8fff10;border-color:#5b8fff25;color:var(--accent)">
+          كل شي فوق 250 ألف = ربحك
+          <small>الزبون يدفع 400؟ ربحك 150 — يدفع مليون؟ ربحك 750 ألف</small>
+        </div>
+      </div>
+
+      <div class="profit-card hot">
+        <div class="profit-label">⭐ الأكثر طلباً</div>
+        <div class="profit-project">🛒 متجر إلكتروني</div>
+        <div class="profit-row"><span>أقل سعر تدفعه لنا</span><span style="color:var(--accent)">350,000 د.ع</span></div>
+        <div class="profit-row"><span>سعرك للزبون</span><span style="color:var(--green)">أنت تحدده ✅</span></div>
+        <div class="profit-total">
+          كل شي فوق 350 ألف = ربحك
+          <small>الزبون يدفع 700؟ ربحك 350 ألف — ما في سقف</small>
+        </div>
+      </div>
+
+      <div class="profit-card">
+        <div class="profit-label">تطبيق موبايل</div>
+        <div class="profit-project">📱 iOS + Android</div>
+        <div class="profit-row"><span>أقل سعر تدفعه لنا</span><span style="color:var(--accent)">450,000 د.ع</span></div>
+        <div class="profit-row"><span>سعرك للزبون</span><span style="color:var(--green)">أنت تحدده ✅</span></div>
+        <div class="profit-total" style="background:#5b8fff10;border-color:#5b8fff25;color:var(--accent)">
+          كل شي فوق 450 ألف = ربحك
+          <small>التطبيقات تنباع بأسعار عالية — الزبائن يدفعون هواي</small>
+        </div>
+      </div>
+
+      <div class="profit-card">
+        <div class="profit-label">نظام إدارة</div>
+        <div class="profit-project">⚙️ لوحة تحكم / نظام شركة</div>
+        <div class="profit-row"><span>أقل سعر تدفعه لنا</span><span style="color:var(--accent)">400,000 د.ع</span></div>
+        <div class="profit-row"><span>سعرك للزبون</span><span style="color:var(--green)">أنت تحدده ✅</span></div>
+        <div class="profit-total" style="background:#5b8fff10;border-color:#5b8fff25;color:var(--accent)">
+          كل شي فوق 400 ألف = ربحك
+          <small>الشركات والمصالح تدفع أكثر بكثير من الأفراد</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPLAINER BOX -->
+    <div
+      style="max-width:700px;margin-top:32px;background:var(--card);border:1px solid #ffd32a20;border-radius:18px;padding:28px 26px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;">
+        <span style="font-size:1.4rem;">💡</span>
+        <strong style="font-size:1rem;">كيف تحدد سعرك للزبون؟</strong>
+      </div>
+      <p style="color:var(--muted);font-size:.92rem;line-height:2;">
+        ما في سعر ثابت — <strong style="color:var(--text)">أنت تقيّم الزبون</strong> وتحدد السعر حسب:
+      </p>
+      <ul style="list-style:none;margin-top:14px;">
+        <li
+          style="padding:10px 0;border-bottom:1px solid var(--border);font-size:.9rem;display:flex;gap:10px;align-items:center;">
+          <span style="color:var(--green)">✓</span>
+          <span><strong style="color:var(--text)">شكل مشروعه</strong> — شركة كبيرة أو محل صغير؟</span>
+        </li>
+        <li
+          style="padding:10px 0;border-bottom:1px solid var(--border);font-size:.9rem;display:flex;gap:10px;align-items:center;">
+          <span style="color:var(--green)">✓</span>
+          <span><strong style="color:var(--text)">مدى اهتمامه</strong> — متحمس وعنده ميزانية؟ ارفع السعر</span>
+        </li>
+        <li
+          style="padding:10px 0;border-bottom:1px solid var(--border);font-size:.9rem;display:flex;gap:10px;align-items:center;">
+          <span style="color:var(--green)">✓</span>
+          <span><strong style="color:var(--text)">المنطقة</strong> — بغداد وأربيل أسعارها أعلى من محافظات ثانية</span>
+        </li>
+        <li style="padding:10px 0;font-size:.9rem;display:flex;gap:10px;align-items:center;">
+          <span style="color:var(--gold)">⚠️</span>
+          <span>الزبون اللي يقول "ما عندي فلوس" — ما تضيع وقتك معه</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PAYOUTS SECTION -->
+  <section class="sec" id="payouts">
+    <div class="sec-head" style="text-align: center;">
+      <div class="sec-tag">طرق استلام الأرباح</div>
+      <h2 class="sec-title">اربح كاش — وبأسرع وقت 💸</h2>
+      <p class="sec-sub" style="margin: 0 auto;">ندفع لك عمولتك فور استلامنا الدفعة الأولى من الزبون، عبر المحافظ الإلكترونية المتوفرة في العراق</p>
+    </div>
+    
+    <div class="payouts-grid">
+      <div class="payout-card">
+        <div style="font-size: 1.5rem;">📱</div>
+        <span>زين كاش (ZainCash)</span>
+      </div>
+      <div class="payout-card">
+        <div style="font-size: 1.5rem;">📲</div>
+        <span>آسيا حوالة (AsiaHawala)</span>
+      </div>
+      <div class="payout-card">
+        <div style="font-size: 1.5rem;">💳</div>
+        <span>ماستر كارد / مصرفي</span>
+      </div>
+      <div class="payout-card">
+        <div style="font-size: 1.5rem;">🤝</div>
+        <span>تسليم نقدي (في البصرة)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="sec sec-alt" id="faq">
+    <div class="sec-head">
+      <div class="sec-tag">الأسئلة الشائعة</div>
+      <h2 class="sec-title">أسئلة تدور في بالك؟</h2>
+      <p class="sec-sub">إجابات سريعة على أهم استفسارات الشركاء الجدد</p>
+    </div>
+
+    <div class="faq-grid">
+      <div class="faq-item">
+        <div class="faq-q">هل أحتاج لابتوب أو خبرة برمجية؟</div>
+        <div class="faq-a">أبداً! كل ما تحتاجه هو موبايلك وقدرتك على الإقناع. نحن نتكفل بكل الأمور التقنية من البرمجة إلى التصميم والاستضافة.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">متى أستلم عمولتي بالضبط؟</div>
+        <div class="faq-a">تستلم حصتك فور قيام الزبون بدفع الدفعة الأولى (العربون) لنا. لا نؤجل حصتك لنهاية المشروع، بل تأخذها مباشرة.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">هل يعرف الزبون أنني آخذ عمولة؟</div>
+        <div class="faq-a">كلا، الاتفاق بيننا سري تماماً. أنت تظهر أمام الزبون كمسؤول مبيعات أو شريك لنا، والسعر الذي تحدده للزبون هو السعر الرسمي بالنسبة له.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">ماذا لو لم يقتنع الزبون بالسعر؟</div>
+        <div class="faq-a">يمكنك التفاوض معه. لقد وضعنا لك "الحد الأدنى" الذي نأخذه نحن، وأي مبلغ إضافي فوقه هو ربح خالص لك. يمكنك تقليل ربحك قليلاً لتضمن الاتفاق.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">كيف أضمن حقي في العمولة؟</div>
+        <div class="faq-a">بناء الثقة هو أساس عملنا. بمجرد تحويل الزبون لنا، يتم تسجيله باسمك في نظامنا. نحن نريد بناء شراكة طويلة الأمد معك، فنجاحك وزيادة أرباحك يعني نجاحنا أيضاً.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section class="sec sec-alt">
+    <div class="sec-head">
+      <div class="sec-tag">شروط التعاون</div>
+      <h2 class="sec-title">الاتفاق بيننا واضح</h2>
+    </div>
+    <div class="rules-grid">
+      <div class="rule-card">
+        <div class="rule-icon">🤝</div>
+        <div>
+          <h4>أنت تجيب الزبون</h4>
+          <p>مهمتك إنك تقنع الزبون وتحوله لنا — الباقي علينا.</p>
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon">💰</div>
+        <div>
+          <h4>أنت تحدد سعرك</h4>
+          <p>اتفق مع الزبون بأي سعر تريد — الفرق بينك وبيننا ربحك.</p>
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon">🔒</div>
+        <div>
+          <h4>الزبون ما يعرف بالاتفاق</h4>
+          <p>ما نكشف السعر الأصلي للزبون — هذا بيننا.</p>
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon">⚡</div>
+        <div>
+          <h4>تسليم سريع وجودة عالية</h4>
+          <p>نسلم الشغل بوقت مناسب حتى يرضى الزبون ويثق بك.</p>
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon">📲</div>
+        <div>
+          <h4>تواصل مباشر معنا</h4>
+          <p>بعد ما تقنع الزبون — حوله على واتساب ونكمل سوا.</p>
+        </div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon">♾️</div>
+        <div>
+          <h4>ما في حد للزبائن</h4>
+          <p>كل ما جبت زبائن أكثر — ربحك يزيد. ما في سقف.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-wrap">
+    <div class="cta-box">
+      <h2>مستعد تبدأ وتربح؟ 💸</h2>
+      <p>راسلنا على واتساب الآن — نشرحلك كل شي ونبدأ سوا<br>ما تحتاج خبرة تقنية — بس إقناع وتواصل</p>
+      <a href="https://wa.me/9647801943954" target="_blank" class="btn-main" style="display:inline-flex;">
+        <svg width="19" height="19" fill="currentColor" viewBox="0 0 24 24">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+          <path
+            d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.855L.057 23.215a.75.75 0 00.923.924l5.371-1.479A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.956 9.956 0 01-5.088-1.394l-.364-.217-3.793 1.044 1.044-3.78-.227-.375A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
+        </svg>
+        راسلنا على واتساب — 07801943954
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <p>شغل مرتب — كمسيون مضمون — تواصل: <a href="https://wa.me/9647801943954">07801943954</a> 🇮🇶</p>
+  </footer>
+
+  <!-- FLOAT -->
+  <a href="https://wa.me/9647801943954" target="_blank" class="wa-float">
+    <div class="wa-badge"></div>
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+      <path
+        d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.855L.057 23.215a.75.75 0 00.923.924l5.371-1.479A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.956 9.956 0 01-5.088-1.394l-.364-.217-3.793 1.044 1.044-3.78-.227-.375A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
+    </svg>
+    <span>تحدث معنا الآن</span>
+  </a>
+
+  <script>
+    function showScript(id, btn) {
+      document.querySelectorAll('.script-box').forEach(b => b.classList.remove('show'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('show');
+      btn.classList.add('active');
+    }
+
+    function copyText(id) {
+      const box = document.getElementById(id.replace('-text', ''));
+      const p = box.querySelector('.script-content p');
+      const text = p.innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = box.querySelector('.copy-btn');
+        btn.textContent = '✅ تم النسخ!';
+        setTimeout(() => btn.textContent = '📋 انسخ النص', 2000);
+      });
+    }
+  </script>
+
+</body>
+
+</html>
